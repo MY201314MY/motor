@@ -1,0 +1,15 @@
+identifier: b_g431b_esc1
+name: ST B G431B ESC1
+type: mcu
+arch: arm
+toolchain:
+  - zephyr
+  - gnuarmemb
+ram: 32
+flash: 128
+supported:
+  - gpio
+  - pwm
+  - counter
+  - i2c
+vendor: st
