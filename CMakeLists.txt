@@ -7,7 +7,9 @@ project(hello_world)
 
 target_sources(app PRIVATE 
     src/bsp_adc.c
+    src/bsp_dac.c
     src/timer.c
+    src/opamp.c
     src/main.c
     src/operator.c
 )

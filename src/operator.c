@@ -11,6 +11,8 @@
 
 #include "pin.h"
 #include "bsp_adc.h"
+#include "bsp_dac.h"
+#include "opamp.h"
 #include "timer.h"
 
 #include <zephyr/logging/log.h>
@@ -44,12 +46,17 @@ static int _operator(const struct shell *sh, size_t argc, char **argv)
         MX_TIM1_Init();
         MX_ADC1_Init();
         MX_ADC2_Init();
+        MX_DAC3_Init();
+        MX_OPAMP1_Init();
+        MX_OPAMP2_Init();
+        MX_OPAMP3_Init();
+        
         interrupt_init();
     }
     else if (operation == 1)
     {
-      LOG_INF("up  : %d", DT_IRQ_BY_NAME(DT_NODELABEL(timers1), up, irq));
-      LOG_INF("brk : %d", DT_IRQ_BY_NAME(DT_NODELABEL(timers1), brk, irq));
+      LOG_INF("up  irq : %d", DT_IRQ_BY_NAME(DT_NODELABEL(timers1), up, irq));
+      LOG_INF("brk irq : %d", DT_IRQ_BY_NAME(DT_NODELABEL(timers1), brk, irq));
 
       LOG_INF("DIER = 0x%08X", TIM1->DIER);
       LOG_INF("CR1=%08X CNT=%u SR=%08X",
