@@ -52,7 +52,10 @@ static int _operator(const struct shell *sh, size_t argc, char **argv)
 
     if (operation == 0)
     {
-        interrupt_init();
+        __HAL_RCC_GPIOC_CLK_ENABLE();
+        __HAL_RCC_GPIOF_CLK_ENABLE();
+        __HAL_RCC_GPIOA_CLK_ENABLE();
+        __HAL_RCC_GPIOB_CLK_ENABLE();
 
         MX_TIM1_Init();
         MX_ADC1_Init();
@@ -61,6 +64,18 @@ static int _operator(const struct shell *sh, size_t argc, char **argv)
         MX_OPAMP1_Init();
         MX_OPAMP2_Init();
         MX_OPAMP3_Init();
+
+        interrupt_init();
+
+        /* Motor 1 ADC interrupt */
+        LL_ADC_ClearFlag_JEOS(ADC1);
+        LL_ADC_EnableIT_JEOS(ADC1);
+        /* Motor 1 timer slave mode ITR1 (TIMER2) sensitive */
+        LL_TIM_SetTriggerInput(TIM1, LL_TIM_TS_ITR1);
+        LL_TIM_SetSlaveMode(TIM1, LL_TIM_SLAVEMODE_TRIGGER);
+
+
+
     }
     else if (operation == 1)
     {
