@@ -203,10 +203,11 @@ void MX_TIM1_Init(void)
   /* USER CODE END TIM1_Init 2 */
   HAL_TIM_MspPostInit(&htim1);
 
+#if 1
   __HAL_TIM_ENABLE_IT(&htim1, TIM_IT_UPDATE);
   __HAL_TIM_ENABLE_IT(&htim1, TIM_IT_BREAK);
   __HAL_TIM_ENABLE(&htim1);
-
+#endif
 }
 
 void TIMx_BRK_M1_IRQHandler(void)
@@ -249,6 +250,8 @@ void TIMx_UP_M1_IRQHandler(void)
  /* USER CODE END  TIMx_UP_M1_IRQn 0 */
 
   LL_TIM_ClearFlag_UPDATE(TIM1);
+  LL_TIM_CC_EnableChannel(TIM1, LL_TIM_CHANNEL_CH4);
+  LL_TIM_SetTriggerOutput(TIM1, LL_TIM_TRGO_OC4REF);
 
  /* USER CODE BEGIN TIMx_UP_M1_IRQn 1 */
 

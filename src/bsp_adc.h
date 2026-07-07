@@ -3,5 +3,6 @@
 
 void MX_ADC1_Init(void);
 void MX_ADC2_Init(void);
+void ADC1_2_IRQHandler(void);
 
 #endif
