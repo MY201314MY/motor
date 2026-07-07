@@ -6,6 +6,8 @@ find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(hello_world)
 
 target_sources(app PRIVATE 
+    src/bsp_adc.c
+    src/timer.c
     src/main.c
     src/operator.c
 )
