@@ -20,9 +20,6 @@ int main(void)
 	LOG_INF("board : %s", CONFIG_BOARD);
 	LOG_INF("frequency : %d MHz", sys_clock_hw_cycles_per_sec()/1000000);
 
-	int bsp_motor_init(void);
-	bsp_motor_init();
-
 	gpio_pin_configure_dt(&led0, GPIO_OUTPUT_INACTIVE);
 
 	while (1) {
