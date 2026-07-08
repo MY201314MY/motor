@@ -5,7 +5,7 @@
 #include <stdbool.h>
 #include "stm32g4xx_hal.h"
 
-#define RCM_MAX_CONV 2
+#define RCM_MAX_CONV 3
 
 typedef struct {
     ADC_TypeDef *ADC;
@@ -21,5 +21,6 @@ void rcm_read_ongoing_convert(void);
 
 float adc_read_vbus_voltage(void);
 float adc_read_ntc_temperature(void);
+float adc_read_resistor_speed(void);
 
 #endif

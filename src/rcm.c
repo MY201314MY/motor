@@ -135,3 +135,13 @@ float adc_read_ntc_temperature(void)
 
     return temp_c;
 }
+
+float adc_read_resistor_speed(void)
+{
+    rcm_convert_t* rcm = &rcm_handle_array[2];
+    const uint16_t ADC_FULL_SCALE = 4095;
+
+    uint16_t raw_code = rcm->data >> 4;
+    float sense_volt = ((float)raw_code * 100.0f) / ((float)ADC_FULL_SCALE); /* percent */
+    return sense_volt;
+}

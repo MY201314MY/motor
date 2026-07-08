@@ -129,6 +129,15 @@ static int _operator(const struct shell *sh, size_t argc, char **argv) {
             };
             rcm_register_convert(&ntc_conf);
 
+            rcm_convert_t resistor_conf = {
+                .ADC = ADC1,
+                .channel = 11,
+                .time = LL_ADC_SAMPLINGTIME_47CYCLES_5,
+                .data = 0,
+                .id = 2
+            };
+            rcm_register_convert(&resistor_conf);
+
             rcm_exec_next_convert();
         }
 
@@ -172,7 +181,8 @@ static int _operator(const struct shell *sh, size_t argc, char **argv) {
     {
         float vbus = adc_read_vbus_voltage();
         float temp = adc_read_ntc_temperature();
-        LOG_INF("VBUS = %.2f V, NTC Temp = %.2f C", (double)vbus, (double)temp);
+        float speed = adc_read_resistor_speed();
+        LOG_INF("VBUS = %.2f V, NTC Temp = %.2f C, Resistor Speed = %.2f %%", (double)vbus, (double)temp, (double)speed);
     } else if (operation == 3) {
         uint16_t u = LL_ADC_INJ_ReadConversionData12(ADC1, LL_ADC_INJ_RANK_1);
         uint16_t v = LL_ADC_INJ_ReadConversionData12(ADC1, LL_ADC_INJ_RANK_2);

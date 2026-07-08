@@ -44,5 +44,7 @@
 #define UART_TX_GPIO_Port GPIOB
 #define UART_RX_Pin GPIO_PIN_4
 #define UART_RX_GPIO_Port GPIOB
+#define M1_RESISTOR_SPEED_Pin GPIO_PIN_12
+#define M1_RESISTOR_SPEED_GPIO_Port GPIOB
 
 #endif /* __PIN_H */
