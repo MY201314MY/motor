@@ -268,20 +268,14 @@ void MX_ADC2_Init(void)
   /* USER CODE END ADC2_Init 2 */
 
 }
-#include <stdio.h>
+
 /**
   * @brief  This function handles ADC1/ADC2 interrupt request.
   * @param  None
   */
 void ADC1_2_IRQHandler(void)
 {
-  /* USER CODE BEGIN ADC1_2_IRQn 0 */
-
-  /* USER CODE END ADC1_2_IRQn 0 */
-  LL_ADC_ClearFlag_JEOS(ADC1);
-  printf("L:%d", __LINE__);
-  /* USER CODE BEGIN ADC1_2_IRQn 1 */
-
-  /* USER CODE END ADC1_2_IRQn 1 */
+  HAL_ADC_IRQHandler(&hadc1);
+  HAL_ADC_IRQHandler(&hadc2);
 }
 
